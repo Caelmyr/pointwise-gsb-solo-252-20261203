@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>RangePhase · Optical range bench</title>
+  <link rel="stylesheet" href="/static/bench.css">
+  <script defer src="/static/bench.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="brand"><span class="sensor-icon" aria-hidden="true"></span><span>RangePhase<small>Optical range bench</small></span></a>
+    <div class="top-actions">
+      <label class="field demo-choice"><span>Teaching observation</span><select id="sample" aria-label="Teaching observation"></select></label>
+      <button id="load" type="button" class="button primary">Open observation</button>
+      <label for="import" class="button secondary">Import ZIP</label>
+      <input id="import" type="file" accept=".zip,application/zip" hidden>
+      <label for="cameraImport" class="button secondary">Import camera files</label><input id="cameraImport" type="file" accept=".zip,application/zip" hidden>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="controls" aria-label="Measurement controls">
+      <div class="title"><h1>Range measurement</h1><div id="sourceTag" class="source-tag">Optical acquisitions</div></div>
+      <div class="control-grid">
+        <label class="field"><span>Acquisition</span><select id="capture" aria-label="Acquisition"></select></label>
+        <label class="field operation-field"><span>Measurement</span><select id="operation" aria-label="Measurement"></select></label>
+        <label class="field" id="referenceField" hidden><span>Independent observation</span><select id="repeat" aria-label="Independent observation"></select></label>
+        <button id="measure" type="button" class="button primary" disabled>Measure</button>
+      </div>
+      <p id="operationHint" class="operation-hint"></p>
+      <details class="transport"><summary>Measurement settings</summary><label for="settings">Native options (JSON)</label><textarea id="settings" rows="5" spellcheck="false">{}</textarea></details>
+      <output role="status" id="status" aria-live="polite">Open a synthetic teaching observation or import original gates.</output>
+    </section>
+    <section class="imaging" aria-label="Original and measured image">
+      <article class="card original">
+        <header class="card-header"><div><h2>Original detector</h2><p id="clock">Independent original support</p></div>
+          <button type="button" id="mask" class="button secondary">Show mask</button></header>
+        <div class="original-controls">
+          <label class="field"><span>Frame family</span><select id="family" aria-label="Frame family"><option value="camera">Camera</option></select></label>
+          <label class="field"><span>Original gate</span><select id="gate" aria-label="Original gate"><option>0</option></select></label>
+        </div>
+        <div class="picture" id="sourceFrame"><img id="sourceImage" src="/preview.png" width="78" height="54" alt="Original detector plane"><span class="cursor" id="sourceCursor" hidden></span></div>
+        <p class="pixel" id="nativePoint">Select a pixel to read its native codes.</p>
+        <div class="downloads"><a id="rawData" hidden>Native array</a><a id="rawTrace" hidden>Pixel trace</a><a id="sourceZip" hidden>Original ZIP</a><a id="cameraFiles" hidden>Gate files</a></div>
+      </article>
+      <article class="card result">
+        <header class="card-header"><div><h2>Measured image</h2><p id="resultTitle">Awaiting a measurement</p></div>
+          <label class="field"><span class="sr-only">Result layer</span><select id="layer" aria-label="Result layer" disabled></select></label></header>
+        <div class="keyline"><span id="layerMin"></span><div id="legend"></div><span id="layerMax"></span></div>
+        <div class="picture empty" id="resultFrame"><div id="measurementEmpty">Run a measurement to inspect its supporting range pixels.</div><img id="resultImage" alt="Measured native optical range" width="78" height="54" hidden><span class="cursor" id="resultCursor" hidden></span></div>
+        <p class="pixel" id="rangePoint"></p>
+        <div class="downloads"><a id="grid" hidden>Numerical grid</a><a id="report" hidden>Measurement table</a><a id="values" hidden>Analysis ZIP</a><a id="xyz" hidden>Metric points</a></div>
+      </article>
+    </section>
+    <section class="ledger" aria-label="Measurement record">
+      <div class="ledger-head"><div><h2>Measurement record</h2><p id="receiptTitle">Save the original-linked numerical result.</p></div><div class="ledger-actions"><button type="button" id="save" class="button primary" disabled>Save finding</button><button type="button" id="reproduce" class="button secondary" disabled>Reproduce</button><a id="evidence" class="button secondary" hidden>Evidence ZIP</a></div></div>
+      <div id="metrics" class="metrics"></div>
+      <details id="receipt" hidden><summary>Original clock, fit, and support details</summary><pre id="json"></pre></details>
+    </section>
+    <section class="library" aria-label="Finding and evidence library">
+      <div class="library-item"><h2>Saved findings</h2><div class="inline"><select id="saved" aria-label="Saved findings"></select><button class="button secondary" type="button" id="reopen">Reopen</button></div></div>
+      <div class="library-item"><h2>Evidence exchange</h2><div class="inline"><label for="exchange" class="button secondary">Choose evidence ZIP</label><input type="file" id="exchange" accept=".zip,application/zip" hidden><button type="button" class="button secondary" id="restore" disabled>Restore verified finding</button></div></div>
+    </section>
+  </main>
+</body>
+</html>

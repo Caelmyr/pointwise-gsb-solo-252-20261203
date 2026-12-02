@@ -1,0 +1,17 @@
+name: rangephase-255
+services:
+  workbench:
+    build: .
+    image: rangephase:255
+    network_mode: bridge
+    init: true
+    ports:
+      - "127.0.0.1:${RANGEPHASE_HOST_PORT:-20655}:8080"
+    environment:
+      RANGEPHASE_DATA: /data
+      OPENBLAS_NUM_THREADS: '1'
+    volumes:
+      - measurements:/data
+volumes:
+  measurements:
+    name: ${RANGEPHASE_VOLUME:-rangephase-255-data}
