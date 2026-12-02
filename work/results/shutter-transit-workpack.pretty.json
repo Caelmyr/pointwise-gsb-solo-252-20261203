@@ -1,0 +1,1022 @@
+{
+  "work_card": {
+    "bench": "Two telecentric apertures watch the same travelling flat paddle in an inert mock enclosure. Each front aperture projects one optical path over its native matrix of detector samples. Away from the read holes, stationary paired witnesses give the two calibrated luminances at the exact original modulation frequency and phase. Small-signal optical zero is calibrated to zero for this receiver; use phase_correction=off for the new workpack and leave other original work unaffected.",
+    "coordinate_space": "Native zero-based [left,top,right exclusive,bottom exclusive]. Compare gates only on their true raw supported paths and same native gate angle. Use millisecond times relative to each recorded physical trigger.",
+    "calibration_visits": {
+      "scene-11.zip": "wide measurement gates",
+      "scene-12.zip": "short gates around the edges; the drive repeats the same board path from an actual cycle trigger"
+    },
+    "camera_windows": {
+      "first_aperture": [
+        22,
+        27,
+        31,
+        36
+      ],
+      "second_aperture": [
+        46,
+        27,
+        55,
+        36
+      ],
+      "pure_paddle_reference": [
+        22,
+        8,
+        31,
+        17
+      ],
+      "pure_background_reference": [
+        46,
+        8,
+        55,
+        17
+      ]
+    },
+    "model": {
+      "measured_gate_fill": "After the native dark/flat and actual duration correction, A = far + (near-far) * length(overlap of this original shutter with one continuous foreground interval)/length(original shutter). Per-gate pure references come from that same native shutter, never a separately normalized plotted bitmap.",
+      "minimum_pure_reference_contrast_ADU": 90,
+      "reasonable_gate_fraction_error": 0.04,
+      "timing_allowance_ms": 0.6,
+      "blank_or_unresolved": "A gate with no distinguishable supported references leaves the shutter intersection unknown. Preserve native clock identifiers for fitted and missing gates."
+    },
+    "one_real_train": {
+      "minimum_trigger_delay_ms": 0,
+      "maximum_trigger_delay_ms": 145,
+      "duration_ms": 12,
+      "gate_count": 12,
+      "physical_gate_ms": 1,
+      "min_distinct_supported_bands": 2,
+      "minimum_supported_phases_per_band": 4,
+      "adopted_foreground_range_m": [
+        2.55,
+        2.76
+      ],
+      "examples": {
+        "pulse-21.zip": 32,
+        "pulse-61.zip": 102
+      }
+    },
+    "independent_guide": {
+      "meaning": "The orthogonal receiver looks at the stage guide, outside the first camera field. It runs the same captured 12 ms trigger window when the real run is repeated. The two planes are locally perpendicular to the calibrated top axis. Use its own calibrated rays and original masks to obtain signed axial separation: moving guide face minus fixed stop.",
+      "fixed_stop_window": [
+        15,
+        18,
+        29,
+        30
+      ],
+      "moving_face_window": [
+        46,
+        18,
+        60,
+        30
+      ],
+      "admissible_guide_clearance_m": [
+        0.07,
+        0.15
+      ],
+      "example_pairings": {
+        "pulse-21.zip": [
+          "guide-21.zip",
+          "guide-22.zip",
+          "guide-23.zip"
+        ],
+        "pulse-61.zip": [
+          "guide-61.zip",
+          "guide-62.zip",
+          "guide-63.zip"
+        ]
+      }
+    }
+  },
+  "input_originals": {
+    "scene-11": {
+      "file": "scene-11.zip",
+      "sha256": "d0968ae8dd230da3ef3358e00b1fc8d240d89a5105dda412386d24b3c378c945",
+      "title": "scene-11",
+      "native_gate_count": 26
+    },
+    "scene-12": {
+      "file": "scene-12.zip",
+      "sha256": "d712a2eb8bd373da08de40ceb44b68749e7c4e4ca91e63defa357373d60b4e95",
+      "title": "scene-12",
+      "native_gate_count": 28
+    },
+    "pulse-21": {
+      "file": "pulse-21.zip",
+      "sha256": "0471c6e4b1dafc3390bef1e2c309ec3b065ecf367187929eb75d272a5d3b84a4",
+      "title": "pulse-21",
+      "native_gate_count": 12
+    },
+    "pulse-61": {
+      "file": "pulse-61.zip",
+      "sha256": "374ff4d67bdd388a463c5bb54cb1ffa4a8ba0d45ac8a231e7644157fdfa75892",
+      "title": "pulse-61",
+      "native_gate_count": 12
+    },
+    "guide-21": {
+      "file": "guide-21.zip",
+      "sha256": "c7a0098afef3a61281b8213515496dc3956d72f9769204bcb75b7f30f6e58188",
+      "title": "guide-21",
+      "native_gate_count": 12
+    },
+    "guide-22": {
+      "file": "guide-22.zip",
+      "sha256": "f2290dc9ed5a82aa3065f0927741d71f505f1a99a21338896ca6786d0d849b51",
+      "title": "guide-22",
+      "native_gate_count": 12
+    },
+    "guide-23": {
+      "file": "guide-23.zip",
+      "sha256": "e4702c1a3212e7d430b24e02f154d195fc06da03d5e3f04ddb1988e879f9b10e",
+      "title": "guide-23",
+      "native_gate_count": 12
+    },
+    "guide-61": {
+      "file": "guide-61.zip",
+      "sha256": "bc48f67105158cbd750dafe0f419aef6851b873d3f34140916e020d6641a3fd5",
+      "title": "guide-61",
+      "native_gate_count": 12
+    },
+    "guide-62": {
+      "file": "guide-62.zip",
+      "sha256": "d0cef25ae213a21582b8363594beb32dc0f32e428a599f4dda46efc0a4c27d81",
+      "title": "guide-62",
+      "native_gate_count": 12
+    },
+    "guide-63": {
+      "file": "guide-63.zip",
+      "sha256": "30a8d2c05c9373a4fdbc4e89f89b0bbfd5285f8d51d9b3f03153d0b523f34234",
+      "title": "guide-63",
+      "native_gate_count": 12
+    }
+  },
+  "phase_correction": "off",
+  "time_unit": "milliseconds relative to each recorded physical trigger",
+  "aperture_transits": {
+    "first_aperture": {
+      "gate_fill_readings": [
+        {
+          "source_visit": "scene-11",
+          "native_gate_counter": 33012,
+          "frequency_hz": 20000000,
+          "native_phase_degrees": 145.3037494772491,
+          "gate_start_ms": 23.0,
+          "gate_stop_ms": 62.0,
+          "gate_duration_ms": 39.0,
+          "same_shutter_paddle_reference_adu": 588.6878025024577,
+          "same_shutter_background_reference_adu": 103.43793155586837,
+          "reference_contrast_adu": 485.2498709465893,
+          "calibrated_gate_level_adu": 423.55418149890835,
+          "measured_gate_fill_fraction": 0.6596936323106714,
+          "gate_fill_fraction_sd": 0.0031121393938168236,
+          "measured_foreground_overlap_ms": 25.728051660116183,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        },
+        {
+          "source_visit": "scene-11",
+          "native_gate_counter": 33013,
+          "frequency_hz": 43000000,
+          "native_phase_degrees": -115.99714271021874,
+          "gate_start_ms": 87.0,
+          "gate_stop_ms": 136.0,
+          "gate_duration_ms": 49.000000000000014,
+          "same_shutter_paddle_reference_adu": 562.6427542994157,
+          "same_shutter_background_reference_adu": 135.03298561100922,
+          "reference_contrast_adu": 427.6097686884065,
+          "calibrated_gate_level_adu": 134.0695637195268,
+          "measured_gate_fill_fraction": -0.002253039949104761,
+          "gate_fill_fraction_sd": 0.001259356421580486,
+          "measured_foreground_overlap_ms": -0.11039895750613332,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        },
+        {
+          "source_visit": "scene-12",
+          "native_gate_counter": 44012,
+          "frequency_hz": 20000000,
+          "native_phase_degrees": 145.3037494772491,
+          "gate_start_ms": 23.4,
+          "gate_stop_ms": 32.8,
+          "gate_duration_ms": 9.399999999999999,
+          "same_shutter_paddle_reference_adu": 585.6757107536007,
+          "same_shutter_background_reference_adu": 103.29953620204412,
+          "reference_contrast_adu": 482.3761745515566,
+          "calibrated_gate_level_adu": 454.3555323806328,
+          "measured_gate_fill_fraction": 0.7277639624406194,
+          "gate_fill_fraction_sd": 0.004038130379751766,
+          "measured_foreground_overlap_ms": 6.840981246941821,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        },
+        {
+          "source_visit": "scene-12",
+          "native_gate_counter": 44013,
+          "frequency_hz": 43000000,
+          "native_phase_degrees": -115.99714271021874,
+          "gate_start_ms": 47.3,
+          "gate_stop_ms": 55.1,
+          "gate_duration_ms": 7.800000000000009,
+          "same_shutter_paddle_reference_adu": 559.9872176158383,
+          "same_shutter_background_reference_adu": 135.58895813228196,
+          "reference_contrast_adu": 424.39825948355633,
+          "calibrated_gate_level_adu": 394.1817857114071,
+          "measured_gate_fill_fraction": 0.6093164187190653,
+          "gate_fill_fraction_sd": 0.004419127889346717,
+          "measured_foreground_overlap_ms": 4.752668066008714,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        },
+        {
+          "source_visit": "scene-12",
+          "native_gate_counter": 44014,
+          "frequency_hz": 20000000,
+          "native_phase_degrees": 145.3037494772491,
+          "gate_start_ms": 91.1,
+          "gate_stop_ms": 101.6,
+          "gate_duration_ms": 10.499999999999995,
+          "same_shutter_paddle_reference_adu": 584.4498612788775,
+          "same_shutter_background_reference_adu": 104.92503597462546,
+          "reference_contrast_adu": 479.52482530425203,
+          "calibrated_gate_level_adu": 105.13556273100181,
+          "measured_gate_fill_fraction": 0.0004390320276802706,
+          "gate_fill_fraction_sd": 0.0019182462912112972,
+          "measured_foreground_overlap_ms": 0.004609836290642839,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        },
+        {
+          "source_visit": "scene-12",
+          "native_gate_counter": 44015,
+          "frequency_hz": 43000000,
+          "native_phase_degrees": -115.99714271021874,
+          "gate_start_ms": 118.6,
+          "gate_stop_ms": 127.90000000000002,
+          "gate_duration_ms": 9.300000000000017,
+          "same_shutter_paddle_reference_adu": 564.4187733242295,
+          "same_shutter_background_reference_adu": 134.05422099827842,
+          "reference_contrast_adu": 430.3645523259511,
+          "calibrated_gate_level_adu": 134.9736128297799,
+          "measured_gate_fill_fraction": 0.0021363093835970793,
+          "gate_fill_fraction_sd": 0.0023255828511325773,
+          "measured_foreground_overlap_ms": 0.019867677267452873,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        }
+      ],
+      "ordered_transit": {
+        "ordered_entry_ms": 25.978360274145622,
+        "ordered_exit_ms": 52.03935052250757,
+        "foreground_dwell_ms": 26.060990248361946,
+        "edge_sd_empirical_ms": [
+          0.036349121382279526,
+          0.0332687843952334
+        ],
+        "edge_sd_workcard_fraction_budget_ms": [
+          0.3659189338794161,
+          0.30626470902116804
+        ],
+        "largest_gate_fraction_residual": 0.008536886878096506,
+        "all_gates_within_reasonable_fraction_error": true,
+        "single_continuous_interval_compatible": true,
+        "per_gate_fraction_residual": [
+          0.008536886878096506,
+          0.002253039949104761,
+          -0.0020576086263239812,
+          -0.0017073773719410434,
+          -0.0004390320276802706,
+          -0.0021363093835970793
+        ]
+      }
+    },
+    "second_aperture": {
+      "gate_fill_readings": [
+        {
+          "source_visit": "scene-11",
+          "native_gate_counter": 33012,
+          "frequency_hz": 20000000,
+          "native_phase_degrees": 145.3037494772491,
+          "gate_start_ms": 23.0,
+          "gate_stop_ms": 62.0,
+          "gate_duration_ms": 39.0,
+          "same_shutter_paddle_reference_adu": 588.6878025024577,
+          "same_shutter_background_reference_adu": 103.43793155586837,
+          "reference_contrast_adu": 485.2498709465893,
+          "calibrated_gate_level_adu": 103.54662240439059,
+          "measured_gate_fill_fraction": 0.000223989443439087,
+          "gate_fill_fraction_sd": 0.0009793831172118196,
+          "measured_foreground_overlap_ms": 0.008735588294124394,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        },
+        {
+          "source_visit": "scene-11",
+          "native_gate_counter": 33013,
+          "frequency_hz": 43000000,
+          "native_phase_degrees": -115.99714271021874,
+          "gate_start_ms": 87.0,
+          "gate_stop_ms": 136.0,
+          "gate_duration_ms": 49.000000000000014,
+          "same_shutter_paddle_reference_adu": 562.6427542994157,
+          "same_shutter_background_reference_adu": 135.03298561100922,
+          "reference_contrast_adu": 427.6097686884065,
+          "calibrated_gate_level_adu": 396.6604098846986,
+          "measured_gate_fill_fraction": 0.6118368742514246,
+          "gate_fill_fraction_sd": 0.0026674827922351096,
+          "measured_foreground_overlap_ms": 29.980006838319817,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        },
+        {
+          "source_visit": "scene-12",
+          "native_gate_counter": 44012,
+          "frequency_hz": 20000000,
+          "native_phase_degrees": 145.3037494772491,
+          "gate_start_ms": 23.4,
+          "gate_stop_ms": 32.8,
+          "gate_duration_ms": 9.399999999999999,
+          "same_shutter_paddle_reference_adu": 585.6757107536007,
+          "same_shutter_background_reference_adu": 103.29953620204412,
+          "reference_contrast_adu": 482.3761745515566,
+          "calibrated_gate_level_adu": 103.38183005064685,
+          "measured_gate_fill_fraction": 0.00017060098102738186,
+          "gate_fill_fraction_sd": 0.0018357992351637385,
+          "measured_foreground_overlap_ms": 0.0016036492216573892,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        },
+        {
+          "source_visit": "scene-12",
+          "native_gate_counter": 44013,
+          "frequency_hz": 43000000,
+          "native_phase_degrees": -115.99714271021874,
+          "gate_start_ms": 47.3,
+          "gate_stop_ms": 55.1,
+          "gate_duration_ms": 7.800000000000009,
+          "same_shutter_paddle_reference_adu": 559.9872176158383,
+          "same_shutter_background_reference_adu": 135.58895813228196,
+          "reference_contrast_adu": 424.39825948355633,
+          "calibrated_gate_level_adu": 134.44171789380803,
+          "measured_gate_fill_fraction": -0.002703216172163349,
+          "gate_fill_fraction_sd": 0.0029023859106211422,
+          "measured_foreground_overlap_ms": -0.021085086142874146,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        },
+        {
+          "source_visit": "scene-12",
+          "native_gate_counter": 44014,
+          "frequency_hz": 20000000,
+          "native_phase_degrees": 145.3037494772491,
+          "gate_start_ms": 91.1,
+          "gate_stop_ms": 101.6,
+          "gate_duration_ms": 10.499999999999995,
+          "same_shutter_paddle_reference_adu": 584.4498612788775,
+          "same_shutter_background_reference_adu": 104.92503597462546,
+          "reference_contrast_adu": 479.52482530425203,
+          "calibrated_gate_level_adu": 454.697034464941,
+          "measured_gate_fill_fraction": 0.7294137446760758,
+          "gate_fill_fraction_sd": 0.004272656057032329,
+          "measured_foreground_overlap_ms": 7.658844319098792,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        },
+        {
+          "source_visit": "scene-12",
+          "native_gate_counter": 44015,
+          "frequency_hz": 43000000,
+          "native_phase_degrees": -115.99714271021874,
+          "gate_start_ms": 118.6,
+          "gate_stop_ms": 127.90000000000002,
+          "gate_duration_ms": 9.300000000000017,
+          "same_shutter_paddle_reference_adu": 564.4187733242295,
+          "same_shutter_background_reference_adu": 134.05422099827842,
+          "reference_contrast_adu": 430.3645523259511,
+          "calibrated_gate_level_adu": 381.31784675001484,
+          "measured_gate_fill_fraction": 0.574544591127159,
+          "gate_fill_fraction_sd": 0.0035550142095822535,
+          "measured_foreground_overlap_ms": 5.343264697482589,
+          "supported_window_pixels": 81,
+          "window_pixels": 81,
+          "status": "measured",
+          "unresolved_reason": null
+        }
+      ],
+      "ordered_transit": {
+        "ordered_entry_ms": 93.94209371365757,
+        "ordered_exit_ms": 123.94252882075507,
+        "foreground_dwell_ms": 30.000435107097502,
+        "edge_sd_empirical_ms": [
+          0.04256807307320673,
+          0.03215421258999726
+        ],
+        "edge_sd_workcard_fraction_budget_ms": [
+          0.41099081984975977,
+          0.3657548333496647
+        ],
+        "largest_gate_fraction_residual": 0.002703216172163349,
+        "all_gates_within_reasonable_fraction_error": true,
+        "single_continuous_interval_compatible": true,
+        "per_gate_fraction_residual": [
+          -0.000223989443439087,
+          0.0004169034444427844,
+          -0.00017060098102738186,
+          0.002703216172163349,
+          -8.933645298780934e-05,
+          -7.912652984043422e-05
+        ]
+      }
+    }
+  },
+  "real_train": {
+    "one_trigger_only": true,
+    "fixed_full_round_duration_ms": 12,
+    "mountable_trigger_delays_ms": {
+      "pulse-21": 32.0,
+      "pulse-61": 102.0
+    },
+    "work_card_example_delay_check": {
+      "pulse-21": {
+        "work_card_example_delay_ms": 32,
+        "measured_first_gate_start_ms": 32.0,
+        "matches_actual_clock": true
+      },
+      "pulse-61": {
+        "work_card_example_delay_ms": 102,
+        "measured_first_gate_start_ms": 102.0,
+        "matches_actual_clock": true
+      }
+    },
+    "delay_coverage_table": {
+      "pulse-21": {
+        "first_aperture": {
+          "trigger_delay_ms": 32.0,
+          "train_first_gate_start_ms": 32.0,
+          "train_last_gate_stop_ms": 44.0,
+          "proven_dwell_interval_ms": [
+            25.978360274145622,
+            52.03935052250757
+          ],
+          "whole_train_inside_near_dwell": true
+        },
+        "second_aperture": {
+          "trigger_delay_ms": 32.0,
+          "train_first_gate_start_ms": 32.0,
+          "train_last_gate_stop_ms": 44.0,
+          "proven_dwell_interval_ms": [
+            93.94209371365757,
+            123.94252882075507
+          ],
+          "whole_train_inside_near_dwell": false
+        }
+      },
+      "pulse-61": {
+        "first_aperture": {
+          "trigger_delay_ms": 102.0,
+          "train_first_gate_start_ms": 102.0,
+          "train_last_gate_stop_ms": 114.0,
+          "proven_dwell_interval_ms": [
+            25.978360274145622,
+            52.03935052250757
+          ],
+          "whole_train_inside_near_dwell": false
+        },
+        "second_aperture": {
+          "trigger_delay_ms": 102.0,
+          "train_first_gate_start_ms": 102.0,
+          "train_last_gate_stop_ms": 114.0,
+          "proven_dwell_interval_ms": [
+            93.94209371365757,
+            123.94252882075507
+          ],
+          "whole_train_inside_near_dwell": true
+        }
+      }
+    },
+    "single_delay_covering_both_apertures": [],
+    "pulse_window_records": {
+      "pulse-21": {
+        "pulse_visit": "pulse-21",
+        "native_gate_count": 12,
+        "physical_gate_ms": [
+          1.0
+        ],
+        "trigger_window_span_ms": 11.999999999999996,
+        "distinct_supported_bands": 3,
+        "band_frequencies_hz": [
+          20000000,
+          31000000,
+          43000000
+        ],
+        "supported_phases_per_band": {
+          "20000000": 4,
+          "31000000": 4,
+          "43000000": 4
+        },
+        "minimum_distinct_supported_bands_required": 2,
+        "minimum_supported_phases_per_band_required": 4,
+        "diversity_satisfied": true,
+        "apertures": {
+          "first_aperture": {
+            "window_ltrb": [
+              22,
+              27,
+              31,
+              36
+            ],
+            "valid_pixels": 81,
+            "window_pixels": 81,
+            "median_slant_range_m": 2.6585208541881915,
+            "range_span_m": [
+              2.5703427607369282,
+              2.7347350669677897
+            ],
+            "pixels_inside_adopted_foreground_band": 81,
+            "all_valid_pixels_in_foreground_band": true
+          },
+          "second_aperture": {
+            "window_ltrb": [
+              46,
+              27,
+              55,
+              36
+            ],
+            "valid_pixels": 81,
+            "window_pixels": 81,
+            "median_slant_range_m": 7.2209707384996715,
+            "range_span_m": [
+              7.1358011787160125,
+              7.289496173940712
+            ],
+            "pixels_inside_adopted_foreground_band": 0,
+            "all_valid_pixels_in_foreground_band": false
+          }
+        }
+      },
+      "pulse-61": {
+        "pulse_visit": "pulse-61",
+        "native_gate_count": 12,
+        "physical_gate_ms": [
+          1.0
+        ],
+        "trigger_window_span_ms": 12.00000000000001,
+        "distinct_supported_bands": 3,
+        "band_frequencies_hz": [
+          20000000,
+          31000000,
+          43000000
+        ],
+        "supported_phases_per_band": {
+          "20000000": 4,
+          "31000000": 4,
+          "43000000": 4
+        },
+        "minimum_distinct_supported_bands_required": 2,
+        "minimum_supported_phases_per_band_required": 4,
+        "diversity_satisfied": true,
+        "apertures": {
+          "first_aperture": {
+            "window_ltrb": [
+              22,
+              27,
+              31,
+              36
+            ],
+            "valid_pixels": 81,
+            "window_pixels": 81,
+            "median_slant_range_m": 7.218919800330952,
+            "range_span_m": [
+              7.140278486348977,
+              7.3790925400098235
+            ],
+            "pixels_inside_adopted_foreground_band": 0,
+            "all_valid_pixels_in_foreground_band": false
+          },
+          "second_aperture": {
+            "window_ltrb": [
+              46,
+              27,
+              55,
+              36
+            ],
+            "valid_pixels": 81,
+            "window_pixels": 81,
+            "median_slant_range_m": 2.675093688491124,
+            "range_span_m": [
+              2.5835552688855787,
+              2.735081988175151
+            ],
+            "pixels_inside_adopted_foreground_band": 81,
+            "all_valid_pixels_in_foreground_band": true
+          }
+        }
+      }
+    }
+  },
+  "guide_clearances": {
+    "pulse-21": {
+      "guide-21": {
+        "guide_visit": "guide-21",
+        "fixed_stop": {
+          "window_ltrb": [
+            15,
+            18,
+            29,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 168,
+          "median_axial_distance_m": 4.008475695759804,
+          "axial_distance_span_m": [
+            3.8922723928496947,
+            4.118490335057265
+          ],
+          "median_ranging_sd_m": 0.036539715765570586,
+          "status": "measured",
+          "reason": null
+        },
+        "moving_face": {
+          "window_ltrb": [
+            46,
+            18,
+            60,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 168,
+          "median_axial_distance_m": 4.106581223488117,
+          "axial_distance_span_m": [
+            4.020521669904821,
+            4.18721252670008
+          ],
+          "median_ranging_sd_m": 0.03598374055349835,
+          "status": "measured",
+          "reason": null
+        },
+        "clearance_m": 0.10113668368005402,
+        "per_row_clearance_spread_m": 0.017573227770189628,
+        "admissible_clearance_m": [
+          0.07,
+          0.15
+        ],
+        "verdict": "admissible",
+        "out_of_limit_window_ltrb": null
+      },
+      "guide-22": {
+        "guide_visit": "guide-22",
+        "fixed_stop": {
+          "window_ltrb": [
+            15,
+            18,
+            29,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 168,
+          "median_axial_distance_m": 4.014509878118322,
+          "axial_distance_span_m": [
+            3.915718685060449,
+            4.094875318179664
+          ],
+          "median_ranging_sd_m": 0.03764211670852492,
+          "status": "measured",
+          "reason": null
+        },
+        "moving_face": {
+          "window_ltrb": [
+            46,
+            18,
+            60,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 168,
+          "median_axial_distance_m": 4.30245344975275,
+          "axial_distance_span_m": [
+            4.211505332286498,
+            4.379080235770651
+          ],
+          "median_ranging_sd_m": 0.035802410835793046,
+          "status": "measured",
+          "reason": null
+        },
+        "clearance_m": 0.2895118773720857,
+        "per_row_clearance_spread_m": 0.009148574491359503,
+        "admissible_clearance_m": [
+          0.07,
+          0.15
+        ],
+        "verdict": "out-of-limit",
+        "out_of_limit_window_ltrb": [
+          46,
+          18,
+          60,
+          30
+        ]
+      },
+      "guide-23": {
+        "guide_visit": "guide-23",
+        "fixed_stop": {
+          "window_ltrb": [
+            15,
+            18,
+            29,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 168,
+          "median_axial_distance_m": 4.008475695759804,
+          "axial_distance_span_m": [
+            3.8922723928496947,
+            4.118490335057265
+          ],
+          "median_ranging_sd_m": 0.036539715765570586,
+          "status": "measured",
+          "reason": null
+        },
+        "moving_face": {
+          "window_ltrb": [
+            46,
+            18,
+            60,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 0,
+          "median_axial_distance_m": null,
+          "status": "pending-evidence",
+          "reason": "moving face or fixed stop original window has no supported detector path"
+        },
+        "clearance_m": null,
+        "admissible_clearance_m": [
+          0.07,
+          0.15
+        ],
+        "verdict": "pending-evidence"
+      }
+    },
+    "pulse-61": {
+      "guide-61": {
+        "guide_visit": "guide-61",
+        "fixed_stop": {
+          "window_ltrb": [
+            15,
+            18,
+            29,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 167,
+          "median_axial_distance_m": 4.0087052255664455,
+          "axial_distance_span_m": [
+            3.935101635110318,
+            4.102399665716486
+          ],
+          "median_ranging_sd_m": 0.037418022628561046,
+          "status": "measured",
+          "reason": null
+        },
+        "moving_face": {
+          "window_ltrb": [
+            46,
+            18,
+            60,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 167,
+          "median_axial_distance_m": 4.111466097269123,
+          "axial_distance_span_m": [
+            4.018489478357022,
+            4.197424982462328
+          ],
+          "median_ranging_sd_m": 0.03588120580712975,
+          "status": "measured",
+          "reason": null
+        },
+        "clearance_m": 0.09977789915039126,
+        "per_row_clearance_spread_m": 0.012122814585988417,
+        "admissible_clearance_m": [
+          0.07,
+          0.15
+        ],
+        "verdict": "admissible",
+        "out_of_limit_window_ltrb": null
+      },
+      "guide-62": {
+        "guide_visit": "guide-62",
+        "fixed_stop": {
+          "window_ltrb": [
+            15,
+            18,
+            29,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 168,
+          "median_axial_distance_m": 4.007900725429842,
+          "axial_distance_span_m": [
+            3.925066299114029,
+            4.088726220158464
+          ],
+          "median_ranging_sd_m": 0.0376497061623733,
+          "status": "measured",
+          "reason": null
+        },
+        "moving_face": {
+          "window_ltrb": [
+            46,
+            18,
+            60,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 168,
+          "median_axial_distance_m": 4.296839976112043,
+          "axial_distance_span_m": [
+            4.222819979973925,
+            4.385129112473578
+          ],
+          "median_ranging_sd_m": 0.036517286640896034,
+          "status": "measured",
+          "reason": null
+        },
+        "clearance_m": 0.2851896250323813,
+        "per_row_clearance_spread_m": 0.019425568768765666,
+        "admissible_clearance_m": [
+          0.07,
+          0.15
+        ],
+        "verdict": "out-of-limit",
+        "out_of_limit_window_ltrb": [
+          46,
+          18,
+          60,
+          30
+        ]
+      },
+      "guide-63": {
+        "guide_visit": "guide-63",
+        "fixed_stop": {
+          "window_ltrb": [
+            15,
+            18,
+            29,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 167,
+          "median_axial_distance_m": 4.0087052255664455,
+          "axial_distance_span_m": [
+            3.935101635110318,
+            4.102399665716486
+          ],
+          "median_ranging_sd_m": 0.037418022628561046,
+          "status": "measured",
+          "reason": null
+        },
+        "moving_face": {
+          "window_ltrb": [
+            46,
+            18,
+            60,
+            30
+          ],
+          "window_pixels": 168,
+          "valid_pixels": 0,
+          "median_axial_distance_m": null,
+          "status": "pending-evidence",
+          "reason": "moving face or fixed stop original window has no supported detector path"
+        },
+        "clearance_m": null,
+        "admissible_clearance_m": [
+          0.07,
+          0.15
+        ],
+        "verdict": "pending-evidence"
+      }
+    }
+  },
+  "adoption": {
+    "candidate_decisions": [
+      {
+        "pulse_visit": "pulse-21",
+        "aperture": "first_aperture",
+        "trigger_delay_ms": 32.0,
+        "full_train_inside_proven_near_dwell": true,
+        "phase_band_diversity_satisfied": true,
+        "all_valid_pixels_inside_foreground_band": true,
+        "median_slant_range_m": 2.6585208541881915,
+        "adopted_foreground_band_m": [
+          2.55,
+          2.76
+        ],
+        "eligible_to_sign_near_distance": true
+      },
+      {
+        "pulse_visit": "pulse-21",
+        "aperture": "second_aperture",
+        "trigger_delay_ms": 32.0,
+        "full_train_inside_proven_near_dwell": false,
+        "phase_band_diversity_satisfied": true,
+        "all_valid_pixels_inside_foreground_band": false,
+        "median_slant_range_m": 7.2209707384996715,
+        "adopted_foreground_band_m": [
+          2.55,
+          2.76
+        ],
+        "eligible_to_sign_near_distance": false
+      },
+      {
+        "pulse_visit": "pulse-61",
+        "aperture": "first_aperture",
+        "trigger_delay_ms": 102.0,
+        "full_train_inside_proven_near_dwell": false,
+        "phase_band_diversity_satisfied": true,
+        "all_valid_pixels_inside_foreground_band": false,
+        "median_slant_range_m": 7.218919800330952,
+        "adopted_foreground_band_m": [
+          2.55,
+          2.76
+        ],
+        "eligible_to_sign_near_distance": false
+      },
+      {
+        "pulse_visit": "pulse-61",
+        "aperture": "second_aperture",
+        "trigger_delay_ms": 102.0,
+        "full_train_inside_proven_near_dwell": true,
+        "phase_band_diversity_satisfied": true,
+        "all_valid_pixels_inside_foreground_band": true,
+        "median_slant_range_m": 2.675093688491124,
+        "adopted_foreground_band_m": [
+          2.55,
+          2.76
+        ],
+        "eligible_to_sign_near_distance": true
+      }
+    ],
+    "single_real_delay_covers_both_apertures": false,
+    "timing_allowance_ms": 0.6,
+    "verdict": "accepted",
+    "adopted_pulse_visit": "pulse-21",
+    "adopted_trigger_delay_ms": 32.0,
+    "signed_aperture": "first_aperture",
+    "signed_near_slant_range_m": 2.6585208541881915,
+    "other_aperture": "second_aperture",
+    "other_aperture_not_signed_reason": "its full train does not lie inside its proven near-board dwell; median range 7.2210 m is the far background, and a background-occupied gate cannot be replaced by a partial foreground gate",
+    "adopted_guide_visit": "guide-21",
+    "adopted_guide_clearance_m": 0.10113668368005402,
+    "admissible_guide_clearance_m": [
+      0.07,
+      0.15
+    ],
+    "all_guide_states": {
+      "guide-21": {
+        "verdict": "admissible",
+        "clearance_m": 0.10113668368005402,
+        "out_of_limit_window_ltrb": null,
+        "reason": null
+      },
+      "guide-22": {
+        "verdict": "out-of-limit",
+        "clearance_m": 0.2895118773720857,
+        "out_of_limit_window_ltrb": [
+          46,
+          18,
+          60,
+          30
+        ],
+        "reason": null
+      },
+      "guide-23": {
+        "verdict": "pending-evidence",
+        "clearance_m": null,
+        "out_of_limit_window_ltrb": null,
+        "reason": null
+      }
+    }
+  }
+}

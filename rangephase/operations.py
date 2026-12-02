@@ -7,6 +7,7 @@ from types import MappingProxyType
 import numpy as np
 
 from . import detector, diagnostics, instrument, mixture, motion, quadrature, ranging, surface
+from . import shutter_transit as shutter_transit_module
 from .geometry import Box
 from .layers import ENGINE, Analysis, Layer, Reason, mark
 from .native import InputError, SPEED_OF_LIGHT, int_value, object_value, points
@@ -262,6 +263,66 @@ def line_measure(capture, options, other):
         'primary_metric':brief('Direct measured distance between end rays',trace['independent_end_chord_m'],'m')}
 
 
+def _workcard(options):
+    card = options.get('workcard')
+    if not isinstance(card, dict) or 'camera_windows' not in card or 'model' not in card:
+        raise InputError('A shutter transit work pack needs the original work card with camera windows and its gate model.')
+    return card
+
+
+def shutter_transit(capture, options, other):
+    """Reconcile long and edge-short originals to one ordered foreground interval."""
+    if other is None:
+        raise InputError('Shutter transit needs the independent edge-short original as the second capture.')
+    card = _workcard(options)
+    aperture_key = options.get('aperture', 'first_aperture')
+    if aperture_key not in ('first_aperture', 'second_aperture'):
+        raise InputError('Choose first_aperture or second_aperture from the work card camera windows.')
+    rows, solution = shutter_transit_module.aperture_transit(capture, other, card, aperture_key)
+    maps = shutter_transit_module.foreground_maps(capture, other, card, aperture_key)
+    _, area = bounds_flags(capture, options)
+    layers = []
+    for item in maps:
+        flags = item['flags'] | area
+        layers.append(raster(f"fill-{item['counter']}",
+                             f"Measured gate fill fraction · gate {item['counter']} ({item['source']})",
+                             'fraction', item['fraction'], flags, 'magnitude', (0, 1)))
+    report = {
+        'aperture': aperture_key,
+        'work_card_windows_ltrb': card['camera_windows'],
+        'phase_correction': 'off',
+        'long_gate_original': capture.title, 'edge_short_gate_original': other.title,
+        'ordered_transit': solution.public(),
+        'per_gate_readings': [row.public() for row in rows],
+        'primary_metric': brief('Reconstructed foreground dwell', solution.dwell_ms, 'ms'),
+    }
+    return tuple(layers), report
+
+
+def guide_clearance(capture, options, other):
+    """Signed axial separation of moving guide face and fixed stop on top rays."""
+    card = _workcard(options)
+    if 'independent_guide' not in card:
+        raise InputError('The work card must declare the independent guide windows and clearance limits.')
+    clearance = shutter_transit_module.guide_clearance(capture, card)
+    detector_model = detector.calibrate(capture, options)
+    absolute = ranging.extract(capture, detector_model,
+                               {'phase_correction': 'off', 'minimum_frequencies': 2, 'near_m': 0.2, 'far_m': 12.0})
+    metric = surface.chart(capture, absolute, options)
+    _, area = bounds_flags(capture, options)
+    views = (raster('guide-axial','Axial distance on the calibrated top axis','m',metric.z,metric.flags),
+             raster('guide-slant','Slant range along each top-view ray','m',metric.slant,metric.flags))
+    report = clearance | {
+        'work_card_guide_windows_ltrb': {
+            'fixed_stop_window': card['independent_guide']['fixed_stop_window'],
+            'moving_face_window': card['independent_guide']['moving_face_window']},
+        'phase_correction': 'off',
+        'primary_metric': brief('Signed guide clearance (moving face minus fixed stop)',
+                                clearance['clearance_m'], 'm'),
+    }
+    return views, report
+
+
 @dataclass(frozen=True)
 class Operation:
     title: str
@@ -280,6 +341,8 @@ OPERATIONS = MappingProxyType({
     'thermal':Operation('Warm/cold phase reference','Calibration','Fit phase zero against independent board temperatures and return a withheld exposure.',temperature_reference,'optional'),
     'mixture':Operation('Compare optical path models','Measurement','Separate supported one- and two-path optical returns over their complex frequency response.',multiple_paths,'optional'),
     'motion':Operation('Compare separate gate cycles','Motion','Compare early and late disjoint gates before assigning a single stable range.',sequential_motion),
+    'shutter-transit':Operation('Motion over original shutter windows','Motion','Reconcile wide and edge-short originals to one ordered paddle entry/exit interval and gate fill fractions.',shutter_transit,'required'),
+    'guide-clearance':Operation('Top-axis guide clearance','Motion','Project fixed stop and moving guide face onto the top camera axis for signed clearance.',guide_clearance,'none'),
     'geometry':Operation('Range and room-board geometry','Calibration','Project optical slant onto calibrated rays and fit a physically measured board.',metric_board,'optional'),
     'repeat':Operation('Independent range return','Review','Measure both optical visits independently before signing common native cells.',independent_return,'required'),
     'cycle-motion':Operation('Change across recorded cycles','Motion','Inspect resolved range changes on the real midpoint clock.',between_cycles),
